@@ -1,0 +1,76 @@
+## How to run this project
+
+This repo has:
+
+- backend — Node.js API
+- frontend — React + Vite app
+- docker-compose.yml — Postgres, Redis, Zookeeper, Kafka
+
+### 1) Start infrastructure with Docker
+
+From the project root (`e:\url shortener`):
+
+Fix
+Start Docker Desktop on Windows.
+Wait until it is fully running.
+Run again from E:\url shortener:
+
+```bash
+docker compose up -d
+```
+
+This starts:
+
+- PostgreSQL on `localhost:5432`
+- Redis on `localhost:6379`
+- Kafka on `localhost:9092`
+- Zookeeper on `localhost:2181`
+
+### 2) Start the backend
+
+Open a terminal in `e:\url shortener\backend`:
+
+```bash
+npm install
+npm start
+```
+
+The backend reads .env and should run on:
+
+- `PORT=5000`
+
+### 3) Start the frontend
+
+Open another terminal in `e:\url shortener\frontend`:
+
+```bash
+npm install
+npm run dev
+```
+
+The Vite frontend will usually open on:
+
+- `http://localhost:5173`
+
+### Optional
+
+If you want the Kafka consumer running too:
+
+```bash
+cd e:\url shortener\backend
+npm run consumer
+```
+
+---
+
+## Important notes
+
+- .env already includes the defaults:
+  - `POSTGRES_HOST=localhost`
+  - `POSTGRES_PORT=5432`
+  - `REDIS_HOST=localhost`
+  - `REDIS_PORT=6379`
+  - `KAFKA_BROKER=localhost:9092`
+- If you do not use Docker, you must run Postgres, Redis, Kafka, and Zookeeper separately and update .env accordingly.
+
+If you want, I can also give you the exact URLs/endpoints used by the frontend and backend.
