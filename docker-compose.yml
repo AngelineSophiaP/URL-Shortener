@@ -17,6 +17,15 @@ services:
     container_name: redis_cache
     ports:
       - "6379:6379"
+    environment:
+      REDIS_MAX_MEMORY: ${REDIS_MAX_MEMORY:-256mb}
+      REDIS_MAX_MEMORY_POLICY: ${REDIS_MAX_MEMORY_POLICY:-allkeys-lfu}
+    command:
+      - redis-server
+      - --maxmemory
+      - ${REDIS_MAX_MEMORY:-256mb}
+      - --maxmemory-policy
+      - ${REDIS_MAX_MEMORY_POLICY:-allkeys-lfu}
 
   zookeeper:
     image: confluentinc/cp-zookeeper:7.5.0

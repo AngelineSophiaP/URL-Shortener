@@ -26,6 +26,14 @@ This starts:
 - Kafka on `localhost:9092`
 - Zookeeper on `localhost:2181`
 
+if some occurs then it will be due to kafka
+
+1. check `docker ps -a`
+2. if the kafka is `exited` then do
+   `docker compose down -v`
+   wait for 30 seconds
+   then `docker compose up -d`
+
 ### 2) Start the backend
 
 Open a terminal in `e:\url shortener\backend`:
